@@ -70,7 +70,7 @@ class RentalController extends Controller
 
         $request->validate([
             'vehicle_type' => ['required', 'in:sepeda,sepeda_motor,mobil,mobil_listrik'],
-            'plate_number' => ['nullable', 'string', 'max:20', 'required_unless:vehicle_type,sepeda'],
+            'plate_number' => ['nullable', 'string', 'max:15', 'required_unless:vehicle_type,sepeda'],
             'vehicle_brand_type' => ['required', 'string', 'max:100'],
             'battery_capacity_kwh' => ['nullable', 'numeric', 'min:1', 'max:500', 'required_if:vehicle_type,mobil_listrik'],
             'remaining_battery_kwh' => ['nullable', 'numeric', 'min:0', 'lte:battery_capacity_kwh'],
