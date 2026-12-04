@@ -26,8 +26,8 @@
                     rentalType: '{{ old('rental_type', 'harian') }}',
                     duration: {{ old('duration', 1) }},
                     startDate: '{{ old('start_date', now()->toDateString()) }}',
-                    batteryCapacity: {{ old('battery_capacity_kwh', 0) }},
-                    remainingBattery: {{ old('remaining_battery_kwh', 0) }},
+                    batteryCapacity: '{{ old('battery_capacity_kwh', '') }}',
+                    remainingBattery: '{{ old('remaining_battery_kwh', '') }}',
 
                     get allowedGarageOptions() {
                         if (this.vehicleType === 'sepeda' || this.vehicleType === 'sepeda_motor') {
@@ -152,7 +152,7 @@
 
                             <div x-show="vehicleType !== 'sepeda'" x-cloak>
                                 <label class="block text-sm font-medium text-gray-700">Nomor Plat Kendaraan</label>
-                                <input type="text" name="plate_number" value="{{ old('plate_number') }}" placeholder="Contoh: L 1234 AB" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm" :required="vehicleType !== 'sepeda'">
+                                <input type="text" name="plate_number" value="{{ old('plate_number') }}" placeholder="Contoh: L 1234 AB" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm" :required="vehicleType !== 'sepeda'" :disabled="vehicleType === 'sepeda'">
                             </div>
 
                             <div>
@@ -162,7 +162,7 @@
 
                             <div x-show="vehicleType === 'mobil_listrik'" x-cloak>
                                 <label class="block text-sm font-medium text-gray-700">Kapasitas Listrik Baterai (kWh)</label>
-                                <input type="number" step="0.1" min="1" name="battery_capacity_kwh" x-model="batteryCapacity" placeholder="Contoh: 26.7" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm" :required="vehicleType === 'mobil_listrik'">
+                                <input type="number" step="0.1" min="1" name="battery_capacity_kwh" x-model="batteryCapacity" placeholder="Contoh: 26.7" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm" :required="vehicleType === 'mobil_listrik'" :disabled="vehicleType !== 'mobil_listrik'">
                             </div>
                         </div>
                     </div>
@@ -182,7 +182,7 @@
 
                             <div x-show="garageType === 'mobil_listrik'" x-cloak>
                                 <label class="block text-sm font-medium text-gray-700">Sisa Kapasitas Baterai Saat Ini (kWh)</label>
-                                <input type="number" step="0.1" min="0" name="remaining_battery_kwh" x-model="remainingBattery" placeholder="Contoh: 6.7" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm" :required="garageType === 'mobil_listrik'">
+                                <input type="number" step="0.1" min="0" name="remaining_battery_kwh" x-model="remainingBattery" placeholder="Contoh: 6.7" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm" :required="garageType === 'mobil_listrik'" :disabled="garageType !== 'mobil_listrik'">                                
                                 <p class="text-xs text-gray-500 mt-1">Mobil listrik di garasi mobil listrik akan diisi hingga penuh.</p>
                             </div>
                         </div>
